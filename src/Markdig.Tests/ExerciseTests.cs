@@ -42,5 +42,18 @@ namespace Markdig.Tests
             // Assert
             Assert.IsNotNull(document);
         }
+        //[TestCase("\n")]
+        [TestCase("\r\n")]
+        public void LinkTitleKeepsSingleLineBreak(string newLine)
+        {
+            // Arrange
+            var markdown = "[a](b 'one" + newLine + "two')";
+
+            // Act
+            var html = Markdown.ToHtml(markdown);
+
+            // Assert
+            Assert.AreEqual("<p><a href=\"b\" title=\"one" + newLine + "two\">a</a></p>\n", html);
+        }
     }
 }

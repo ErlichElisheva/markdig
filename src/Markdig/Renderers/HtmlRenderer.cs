@@ -223,68 +223,6 @@ namespace Markdig.Renderers
             }
         }
 
-        //       private void WriteEscapeSlow(ReadOnlySpan<char> content, bool softEscape = false)
-        //{
-        //    WriteIndent();
-
-        //    int previousOffset = 0;
-        //    for (int i = 0; i < content.Length; i++)
-        //    {
-        //        switch (content[i])
-        //        {
-        //            case '<':
-        //                if (!EnableHtmlEscape)
-        //                {
-        //                    break;
-        //                }
-        //                WriteRaw(content.Slice(previousOffset, i - previousOffset));
-        //                WriteRaw("&lt;");
-        //                previousOffset = i + 1;
-        //                break;
-
-        //            case '>':
-        //                if (!softEscape)
-        //                {
-        //                    if (!EnableHtmlEscape)
-        //                    {
-        //                        break;
-        //                    }
-        //                    WriteRaw(content.Slice(previousOffset, i - previousOffset));
-        //                    WriteRaw("&gt;");
-        //                    previousOffset = i + 1;
-        //                }
-        //                break;
-
-        //            case '&':
-        //                if (!EnableHtmlEscape)
-        //                {
-        //                    break;
-        //                }
-        //                WriteRaw(content.Slice(previousOffset, i - previousOffset));
-        //                WriteRaw("&amp;");
-        //                previousOffset = i + 1;
-        //                break;
-
-        //            case '"':
-        //                if (!softEscape)
-        //                {
-        //                    if (!EnableHtmlEscape)
-        //                    {
-        //                        break;
-        //                    }
-        //                    WriteRaw(content.Slice(previousOffset, i - previousOffset));
-        //                    WriteRaw("&quot;");
-        //                    previousOffset = i + 1;
-        //                }
-        //                break;
-        //        }
-        //    }
-
-        //    if (previousOffset < content.Length)
-        //    {
-        //        WriteRaw(content.Slice(previousOffset));
-        //    }
-        //}
         private static readonly IdnMapping IdnMapping = new IdnMapping();
 
         /// <summary>
