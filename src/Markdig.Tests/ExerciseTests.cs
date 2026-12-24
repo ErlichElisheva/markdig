@@ -33,5 +33,14 @@ namespace Markdig.Tests
             Assert.That(plainText, Does.Contain("var s = \"a < b && c > d\";"));
             Assert.That(html, Does.Contain("&quot;a &lt; b &amp;&amp; c &gt; d&quot;"));
         }
+        [Test]
+        public void ParseEmptyDocumentWithTriviaDoesNotCrash()
+        {
+            // Act
+            var document = Markdown.Parse("", trackTrivia: true);
+
+            // Assert
+            Assert.IsNotNull(document);
+        }
     }
 }
